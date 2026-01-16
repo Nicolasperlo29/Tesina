@@ -1,0 +1,327 @@
+<div>
+
+  @if (categoria == false) {
+  <h1 class="text-center p-5">Que vas a subastar hoy?</h1>
+
+  <div class="contenedorCategorias">
+    <div class="contenedorSecCategorias">
+      <div class="categorias" (click)="confirmarCategoria('Vehiculos')">
+        <i class="bi bi-car-front" style="font-size: 100px;"></i>Automoviles
+      </div>
+      <div class="categorias" (click)="confirmarCategoria('Productos')">
+        <i class="bi bi-box-seam" style="font-size: 100px;"></i>Productos
+      </div>
+      <div class="categorias" (click)="confirmarCategoria('Coleccionables')">
+        <i class="bi bi-gem" style="font-size: 100px;"></i>Coleccionables
+      </div>
+      <div class="categorias" (click)="confirmarCategoria('Otros')">
+        <i class="bi bi-three-dots" style="font-size: 100px;"></i>Otros
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (categoria == true) {
+
+  <div class="container">
+    <div class="header">
+      <h1>🔨 Nueva Subasta</h1>
+      <p>Complete los datos para crear una nueva subasta</p>
+    </div>
+
+    <p style="margin-bottom: 20px; font-weight: 600; color: #667eea;">Categoria seleccionada: {{ categoriaSeleccionada }}</p>
+
+    <!-- Barra de progreso -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="(pasoActual / totalPasos) * 100"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="step" [class.active]="pasoActual >= 1" [class.completed]="pasoActual > 1">
+          <div class="step-number">1</div>
+          <div class="step-label">Información</div>
+        </div>
+        <div class="step" [class.active]="pasoActual >= 2" [class.completed]="pasoActual > 2">
+          <div class="step-number">2</div>
+          <div class="step-label">Precios</div>
+        </div>
+        <div class="step" [class.active]="pasoActual >= 3" [class.completed]="pasoActual > 3">
+          <div class="step-number">3</div>
+          <div class="step-label">Fechas</div>
+        </div>
+        <div class="step" [class.active]="pasoActual >= 4" [class.completed]="pasoActual > 4">
+          <div class="step-number">4</div>
+          <div class="step-label">Ubicación</div>
+        </div>
+        <div class="step" [class.active]="pasoActual >= 5" [class.completed]="pasoActual > 5">
+          <div class="step-number">5</div>
+          <div class="step-label">Imágenes</div>
+        </div>
+        <div class="step" [class.active]="pasoActual >= 6" [class.completed]="pasoActual > 6">
+          <div class="step-number">6</div>
+          <div class="step-label">Confirmar</div>
+        </div>
+      </div>
+    </div>
+
+    <form [formGroup]="formSubasta" (ngSubmit)="onSubmit()">
+
+      <!-- PASO 1: Información básica -->
+      <div *ngIf="pasoActual === 1" class="form-step">
+        <h3 class="step-title">📝 Información Básica</h3>
+
+        <div class="form-group">
+          <label>Título de la Subasta <span class="required">*</span></label>
+          <input type="text" formControlName="title" placeholder="Ej: Reloj Rolex vintage 1965">
+          <div *ngIf="formSubasta.get('title')?.touched && formSubasta.get('title')?.invalid" class="text-danger">
+            <div *ngIf="formSubasta.get('title')?.errors?.['required']">El título es obligatorio.</div>
+            <div *ngIf="formSubasta.get('title')?.errors?.['minlength']">Debe tener al menos 3 caracteres.</div>
+            <div *ngIf="formSubasta.get('title')?.errors?.['maxlength']">Máximo 40 caracteres.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Descripción <span class="required">*</span></label>
+          <textarea formControlName="description"
+            placeholder="Describa detalladamente el artículo a subastar..."></textarea>
+          <div *ngIf="formSubasta.get('description')?.touched && formSubasta.get('description')?.invalid"
+            class="text-danger">
+            <div *ngIf="formSubasta.get('description')?.errors?.['required']">La descripción es obligatoria.</div>
+            <div *ngIf="formSubasta.get('description')?.errors?.['maxlength']">Máximo 250 caracteres.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASO 2: Precios -->
+      <div *ngIf="pasoActual === 2" class="form-step">
+        <h3 class="step-title">💰 Precios</h3>
+
+        <div class="form-group">
+          <label>Precio Base (ARS) <span class="required">*</span></label>
+          <input type="number" formControlName="precioInicial" placeholder="$0.00" min="0">
+          <div *ngIf="formSubasta.get('precioInicial')?.touched && formSubasta.get('precioInicial')?.invalid"
+            class="text-danger">
+            <div *ngIf="formSubasta.get('precioInicial')?.errors?.['required']">El precio es obligatorio.</div>
+            <div *ngIf="formSubasta.get('precioInicial')?.errors?.['min']">Mínimo valor de $ 10.000.</div>
+            <div *ngIf="formSubasta.get('precioInicial')?.errors?.['max']">Máximo valor de $ 999.999.999.</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Incremento Fijo (ARS)</label>
+          <input type="number" formControlName="incrementoFijo" placeholder="$100">
+          <div *ngIf="formSubasta.get('incrementoFijo')?.touched && formSubasta.get('incrementoFijo')?.invalid"
+            class="text-danger">
+            <div *ngIf="formSubasta.get('incrementoFijo')?.errors?.['required']">El incremento es obligatorio.</div>
+            <div *ngIf="formSubasta.get('incrementoFijo')?.errors?.['min']">Mínimo valor de $ 1.000.</div>
+            <div *ngIf="formSubasta.get('incrementoFijo')?.errors?.['max']">Máximo valor de $ 1.000.000.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASO 3: Fechas -->
+      <div *ngIf="pasoActual === 3" class="form-step">
+        <h3 class="step-title">📅 Fechas de Subasta</h3>
+
+        <div class="form-group">
+          <label>Fecha de Inicio <span class="required">*</span></label>
+          <input type="datetime-local" [min]="minDateTime" formControlName="fechaInicio">
+        </div>
+
+        <div class="form-group">
+          <label>Fecha de Cierre <span class="required">*</span></label>
+          <input type="datetime-local" [min]="formSubasta.get('fechaInicio')?.value || minDateTime"
+            formControlName="fechaFin">
+        </div>
+      </div>
+
+      <!-- PASO 4: Ubicación -->
+      <div *ngIf="pasoActual === 4" class="form-step">
+        <h3 class="step-title">📍 Ubicación</h3>
+
+        <div class="form-group">
+          <label>Ubicación</label>
+          <select formControlName="ubicacion">
+            <option value="">Seleccione una ciudad</option>
+            <option *ngFor="let ciudad of ciudades" [value]="ciudad">{{ ciudad }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PASO 5: Imágenes -->
+      <div *ngIf="pasoActual === 5" class="form-step">
+        <h3 class="step-title">📸 Imágenes del Artículo</h3>
+
+        <div class="form-group">
+          <label>Imágenes (Min. 3 Imágenes) <span class="required">*</span></label>
+          <div class="file-upload">
+            <input type="url" formControlName="imagen" placeholder="URL de la imagen">
+            <button type="button" class="file-label" (click)="agregarImagen()">📁 Agregar Imagen</button>
+          </div>
+
+          <div class="imagenes">
+            @for (item of imagenes; track $index) {
+            <div class="preview">
+              <img [src]="item" alt="Imagen">
+              <button type="button" (click)="eliminarImagen($index)">×</button>
+            </div>
+            }
+          </div>
+        </div>
+
+        <div *ngIf="imagenesError" class="text-danger mt-2">
+          Debes subir al menos 3 imágenes.
+        </div>
+      </div>
+
+      <!-- PASO 6: PREVISUALIZACIÓN -->
+      <div *ngIf="pasoActual === 6" class="form-step">
+        <h3 class="step-title">👁️ Previsualización de la Subasta</h3>
+        
+        <div class="preview-card">
+          <div class="preview-section">
+            <div class="preview-header">
+              <span class="preview-category-badge">{{ categoriaSeleccionada }}</span>
+              <h2 class="preview-title">{{ formSubasta.get('title')?.value }}</h2>
+            </div>
+
+            <!-- Galería de imágenes -->
+            <div class="preview-gallery">
+              <div class="main-image">
+                <img [src]="imagenes[0]" alt="Imagen principal">
+              </div>
+              <div class="thumbnail-grid">
+                @for (img of imagenes.slice(1); track $index) {
+                  <img [src]="img" alt="Miniatura" class="thumbnail">
+                }
+              </div>
+            </div>
+
+            <!-- Descripción -->
+            <div class="preview-description">
+              <h4>Descripción</h4>
+              <p>{{ formSubasta.get('description')?.value }}</p>
+            </div>
+
+            <!-- Información de la subasta -->
+            <div class="preview-info-grid">
+              <div class="info-box">
+                <i class="bi bi-cash-coin"></i>
+                <div>
+                  <span class="info-label">Precio Base</span>
+                  <span class="info-value">{{ formatearPrecio(formSubasta.get('precioInicial')?.value) }}</span>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <i class="bi bi-arrow-up-circle"></i>
+                <div>
+                  <span class="info-label">Incremento</span>
+                  <span class="info-value">{{ formatearPrecio(formSubasta.get('incrementoFijo')?.value) }}</span>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <i class="bi bi-calendar-event"></i>
+                <div>
+                  <span class="info-label">Inicio</span>
+                  <span class="info-value">{{ formatearFecha(formSubasta.get('fechaInicio')?.value) }}</span>
+                </div>
+              </div>
+
+              <div class="info-box">
+                <i class="bi bi-calendar-check"></i>
+                <div>
+                  <span class="info-label">Cierre</span>
+                  <span class="info-value">{{ formatearFecha(formSubasta.get('fechaFin')?.value) }}</span>
+                </div>
+              </div>
+
+              <div class="info-box" *ngIf="formSubasta.get('ubicacion')?.value">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                  <span class="info-label">Ubicación</span>
+                  <span class="info-value">{{ formSubasta.get('ubicacion')?.value }}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-alert">
+              <i class="bi bi-info-circle"></i>
+              <p>Revisa cuidadosamente toda la información antes de crear la subasta. Una vez publicada, algunos datos no podrán modificarse.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botones de navegación -->
+      <div class="form-actions">
+        <button type="button" class="btn-cancel" (click)="volver()">Cancelar</button>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn-secondary" *ngIf="pasoActual > 1" (click)="pasoAnterior()">
+            ← Anterior
+          </button>
+
+          <button type="button" class="btn-primary" *ngIf="pasoActual < totalPasos" (click)="pasoSiguiente()">
+            Siguiente →
+          </button>
+
+          <button type="submit" class="btn-submit" *ngIf="pasoActual === totalPasos">
+            ✓ Crear Subasta
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  }
+
+</div>
+
+<div *ngIf="isModalOpen" class="modal-overlay" (click)="cerrarModal()">
+  <div class="modal-success" (click)="$event.stopPropagation()">
+    <div class="success-animation">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />
+        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />
+      </svg>
+    </div>
+
+    <h2 class="modal-title">¡Subasta Creada con Éxito!</h2>
+    <p class="modal-message">
+      Tu subasta "<strong>{{ formSubasta.get('title')?.value }}</strong>" ha sido publicada correctamente.
+    </p>
+
+    <div class="modal-info">
+      <div class="info-item">
+        <i class="bi bi-calendar-check"></i>
+        <span>Se publicará en breve</span>
+      </div>
+      <div class="info-item">
+        <i class="bi bi-bell"></i>
+        <span>Recibirás notificaciones de ofertas</span>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-secondary-modal" (click)="cerrarModal()">
+        Ver todas las subastas
+      </button>
+      <button class="btn-primary-modal" (click)="cerrarModal()">
+        <i class="bi bi-check-circle"></i>
+        Entendido
+      </button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="isModalErrorOpen"
+  class="position-fixed top-0 start-0 w-100 h-100 d-flex justify-content-center align-items-center"
+  style="background: rgba(0,0,0,0.6); z-index: 1050;">
+  <div class="bg-white p-4 rounded shadow" style="max-width: 400px; width: 100%;">
+    <h4>{{ error }}</h4>
+    <button class="btn btn-secondary w-100 mt-3" (click)="cerrarModal()">Aceptar</button>
+  </div>
+</div>

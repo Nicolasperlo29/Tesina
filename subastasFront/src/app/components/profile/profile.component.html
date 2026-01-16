@@ -1,0 +1,405 @@
+<div class="profile-container">
+  <!-- Header con Banner y Avatar -->
+  <div class="profile-banner">
+    <div class="banner-overlay"></div>
+    <div class="profile-header-content">
+      <div class="avatar-section">
+        <div class="avatar-circle">{{ getInitials() }}</div>
+        <div class="user-info">
+          <h1 class="user-name">{{ usuarioEditar?.name }} {{ usuarioEditar?.lastname }}</h1>
+          <p class="user-email">{{ usuario?.email }}</p>
+          <div class="user-badges">
+            <span class="badge badge-member" [routerLink]="['/misSubastas']">Ver mis subastas</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-icon" (click)="logout()" title="Cerrar sesión">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs-container">
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'perfil'"
+      (click)="cambiarTab('perfil')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      Mi Perfil
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'pujas'"
+      (click)="cambiarTab('pujas')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/>
+        <path d="M17.64 15 22 10.64"/>
+        <path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>
+      </svg>
+      Mis Pujas
+      <span class="tab-badge" *ngIf="pujas.length > 0">{{ pujas.length }}</span>
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'ganadas'"
+      (click)="cambiarTab('ganadas')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="8" r="7"/>
+        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+      </svg>
+      Ganadas
+      <span class="tab-badge" *ngIf="subastasGanadas.length > 0">{{ subastasGanadas.length }}</span>
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'pagos'"
+      (click)="cambiarTab('pagos')">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="12" y1="1" x2="12" y2="23"/>
+        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+      </svg>
+      Historial de Pagos
+      <span class="tab-badge" *ngIf="pagos.length > 0">{{ pagos.length }}</span>
+    </button>
+  </div>
+
+  <!-- Content Sections -->
+  <div class="content-container">
+    
+    <!-- Perfil Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'perfil'">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Información Personal</h2>
+          <button class="btn-edit" (click)="editar()" *ngIf="!isEditMode">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            Editar Perfil
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field" *ngFor="let field of profileFields">
+            <label class="form-label">{{ field.label }}</label>
+            <input 
+              type="text" 
+              [(ngModel)]="field.placeholder" 
+              [disabled]="field.label === 'País' || !isEditMode"
+              class="form-input"
+              [class.disabled]="field.label === 'País' || !isEditMode">
+          </div>
+        </div>
+
+        <div class="form-actions" *ngIf="isEditMode">
+          <button class="btn btn-secondary" (click)="cancelarEdicion()">Cancelar</button>
+          <button class="btn btn-primary" (click)="guardarEdicion()">Guardar Cambios</button>
+        </div>
+      </div>
+
+      <!-- Zona de peligro -->
+      <div class="section-card danger-zone">
+        <div class="section-header">
+          <h2 class="section-title danger-title">Zona de Peligro</h2>
+        </div>
+        <p class="danger-description">Una vez que elimines tu cuenta, no hay vuelta atrás. Por favor, asegúrate de lo que haces.</p>
+        <button class="btn btn-danger" (click)="openModalEliminarCuenta()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Eliminar Cuenta Permanentemente
+        </button>
+      </div>
+    </div>
+
+    <!-- Pujas Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'pujas'">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Mis Pujas Activas</h2>
+          <span class="count-badge">{{ pujas.length }} pujas</span>
+        </div>
+
+        <div *ngIf="pujas.length === 0" class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9"/>
+            <path d="M17.64 15 22 10.64"/>
+            <path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/>
+          </svg>
+          <h3>No tienes pujas activas</h3>
+          <p>Comienza a pujar en las subastas disponibles</p>
+          <button class="btn btn-primary" [routerLink]="['/subastas']">Explorar Subastas</button>
+        </div>
+
+        <div class="pujas-list" *ngIf="pujas.length > 0">
+          <div class="puja-item" *ngFor="let puja of pujasPaginadas">
+            <div class="puja-header">
+              <div class="puja-amount">{{ puja.valor | currency:'ARS':'symbol':'1.2-2':'es-AR' }}</div>
+              <span class="puja-status" [class]="'status-' + puja.estado.toLowerCase()">{{ puja.estado }}</span>
+            </div>
+            <div class="puja-info">
+              <div class="info-item">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+                {{ puja.fechaCreada | date:'dd/MM/yyyy HH:mm' }}
+              </div>
+            </div>
+            <div class="puja-actions">
+              <button class="btn-small btn-outline" [routerLink]="['/subasta/' + puja.subastaId]">Ver Subasta</button>
+              <button class="btn-small btn-danger" (click)="abrirModalPuja(puja.id)">Cancelar Puja</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paginación Pujas -->
+        <div class="pagination" *ngIf="totalPaginasPujas > 1">
+          <button class="btn-page" [disabled]="paginaPujas === 1" (click)="cambiarPaginaPujas(paginaPujas - 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="page-info">Página {{ paginaPujas }} de {{ totalPaginasPujas }}</span>
+          <button class="btn-page" [disabled]="paginaPujas === totalPaginasPujas" (click)="cambiarPaginaPujas(paginaPujas + 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ganadas Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'ganadas'">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Subastas Ganadas</h2>
+          <span class="count-badge">{{ subastasGanadas.length }} ganadas</span>
+        </div>
+
+        <div *ngIf="subastasGanadas.length === 0" class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="8" r="7"/>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+          </svg>
+          <h3>Aún no has ganado subastas</h3>
+          <p>Participa en subastas para ganar increíbles productos</p>
+        </div>
+
+        <div class="ganadas-grid" *ngIf="subastasGanadas.length > 0">
+          <div class="ganada-card" *ngFor="let subasta of ganadasPaginadas">
+            <div class="ganada-image">
+              <img [src]="subasta.imagenes[0]" [alt]="subasta.title">
+              <div class="ganada-badge">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Ganada
+              </div>
+            </div>
+            <div class="ganada-content">
+              <h3 class="ganada-title">{{ subasta.title }}</h3>
+              <div class="ganada-price">{{ subasta.precioInicial | currency:'ARS':'symbol':'1.2-2':'es-AR' }}</div>
+              <div class="ganada-date">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="2" x2="16" y2="6"/>
+                  <line x1="8" y1="2" x2="8" y2="6"/>
+                  <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                {{ subasta.fechaFin | date:'dd/MM/yyyy' }}
+              </div>
+              <button class="btn btn-primary btn-full" [routerLink]="['/subasta/' + subasta.id]">Ver Detalles</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paginación Ganadas -->
+        <div class="pagination" *ngIf="totalPaginasGanadas > 1">
+          <button class="btn-page" [disabled]="paginaGanadas === 1" (click)="cambiarPaginaGanadas(paginaGanadas - 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="page-info">Página {{ paginaGanadas }} de {{ totalPaginasGanadas }}</span>
+          <button class="btn-page" [disabled]="paginaGanadas === totalPaginasGanadas" (click)="cambiarPaginaGanadas(paginaGanadas + 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagos Tab -->
+    <div class="tab-content" *ngIf="activeTab === 'pagos'">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">Historial de Pagos</h2>
+          <div class="total-badge">Total: {{ calcularTotalPagos() | currency:'ARS':'symbol':'1.0-0':'es-AR' }}</div>
+        </div>
+
+        <div *ngIf="pagos.length === 0" class="empty-state">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+            <line x1="1" y1="10" x2="23" y2="10"/>
+          </svg>
+          <h3>No hay pagos registrados</h3>
+          <p>Tus transacciones aparecerán aquí</p>
+        </div>
+
+        <div class="pagos-table" *ngIf="pagos.length > 0">
+          <div class="table-header">
+            <div class="th">Monto</div>
+            <div class="th">Email</div>
+            <div class="th">Fecha</div>
+            <div class="th">Estado</div>
+          </div>
+          <div class="table-row" *ngFor="let pago of pagosPaginados">
+            <div class="td">
+              <div class="pago-amount">{{ pago.monto | currency:'ARS':'symbol':'1.2-2':'es-AR' }}</div>
+            </div>
+            <div class="td">{{ pago.emailUsuario }}</div>
+            <div class="td">{{ pago.fechaConfirmacion | date:'dd/MM/yyyy HH:mm' }}</div>
+            <div class="td">
+              <span class="status-confirmed">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Confirmado
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paginación Pagos -->
+        <div class="pagination" *ngIf="totalPaginasPagos > 1">
+          <button class="btn-page" [disabled]="paginaPagos === 1" (click)="cambiarPaginaPagos(paginaPagos - 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="page-info">Página {{ paginaPagos }} de {{ totalPaginasPagos }}</span>
+          <button class="btn-page" [disabled]="paginaPagos === totalPaginasPagos" (click)="cambiarPaginaPagos(paginaPagos + 1)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Eliminar Cuenta -->
+<div *ngIf="isModalOpen" class="modal-overlay" (click)="cerrarModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header danger">
+      <h3>⚠️ Eliminar Cuenta Permanentemente</h3>
+      <button class="btn-close" (click)="cerrarModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-warning">Esta acción es irreversible y perderás:</p>
+      <ul class="warning-list">
+        <li>Todas tus pujas activas</li>
+        <li>Subastas ganadas e historial</li>
+        <li>Información personal</li>
+      </ul>
+      <p class="modal-confirm-text">Para confirmar, escribe <strong>"confirmar"</strong> en el campo:</p>
+      <input type="text" [(ngModel)]="textoEliminar" placeholder="confirmar" class="form-input">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="cerrarModal()">Cancelar</button>
+      <button class="btn btn-danger" (click)="eliminarCuenta()" [disabled]="textoEliminar.toLowerCase() !== 'confirmar'">Eliminar Cuenta</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Cancelar Puja -->
+<div *ngIf="isModalPujaOpen" class="modal-overlay" (click)="cerrarModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Cancelar Puja</h3>
+      <button class="btn-close" (click)="cerrarModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>¿Estás seguro que deseas cancelar esta puja? Esta acción no se puede deshacer.</p>
+      <p class="modal-warning">⚠️ Solo puedes cancelar pujas realizadas en los últimos 10 minutos.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="cerrarModal()">No, mantener</button>
+      <button class="btn btn-danger" (click)="cancelarPuja()">Sí, cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Error Tiempo -->
+<div *ngIf="isModalErrorOpen" class="modal-overlay" (click)="cerrarModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>⏰ Tiempo Excedido</h3>
+      <button class="btn-close" (click)="cerrarModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>Han pasado más de 10 minutos desde que realizaste esta puja.</p>
+      <p class="modal-info">Por políticas de la plataforma, solo se pueden cancelar pujas dentro de los primeros 10 minutos.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" (click)="cerrarModal()">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Genérico -->
+<div *ngIf="showModal" class="modal-overlay" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Confirmación</h3>
+      <button class="btn-close" (click)="closeModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>{{ modalMessage }}</p>
+    </div>
+    <div class="modal-footer" *ngIf="showButtons">
+      <button class="btn btn-secondary" (click)="closeModal()">No</button>
+      <button class="btn btn-primary" (click)="confirm()">Sí</button>
+    </div>
+    <div class="modal-footer" *ngIf="!showButtons">
+      <button class="btn btn-primary" (click)="closeModal()">Aceptar</button>
+    </div>
+  </div>
+</div>

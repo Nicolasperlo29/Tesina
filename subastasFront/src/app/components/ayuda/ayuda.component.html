@@ -1,0 +1,198 @@
+<div class="container">
+    <div class="header">
+        <h1>Guía de Uso de la Plataforma</h1>
+        <p class="subtitle">Instrucciones detalladas para publicar artículos y participar en subastas</p>
+    </div>
+
+    <!-- Sección: Preguntas Frecuentes -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon">❓</div>
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+        </div>
+
+        <div class="faq-container">
+            <div class="faq-item" *ngFor="let faq of faqs; let i = index" [class.active]="faq.isOpen">
+                <div class="faq-question" (click)="toggleFAQ(i)">
+                    <h3>{{ faq.question }}</h3>
+                    <div class="faq-toggle">+</div>
+                </div>
+                <div class="faq-answer">
+                    <p *ngFor="let paragraph of faq.answer">{{ paragraph }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección: Cómo Vender -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon">📋</div>
+            <h2 class="section-title">Proceso de Publicación de Artículos</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Registro y Autenticación</h3>
+                    <p>Es requisito obligatorio <span class="highlight">estar registrado</span> en la plataforma. Si
+                        no posee una cuenta, deberá crear una proporcionando su dirección de correo electrónico y
+                        completando su perfil de usuario. Una vez registrado, deberá <span class="highlight">iniciar
+                            sesión</span> con sus credenciales de acceso.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Acceso al Formulario de Publicación</h3>
+                    <p>Desde el menú principal de la plataforma, diríjase a la sección <span
+                            class="highlight">"Vender"</span>.
+                        Esta acción desplegará las categorias de las subastas, debera elegir una y se mostrara el formulario correspondiente para la creación de su anuncio.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Completar Datos del Artículo</h3>
+                    <p>Deberá completar todos los campos obligatorios del formulario con información precisa y
+                        detallada:</p>
+                    <ul>
+                        <li><strong>Título:</strong> Denominación clara y descriptiva del artículo</li>
+                        <li><strong>Descripción:</strong> Información completa sobre el estado, características
+                            técnicas y detalles relevantes</li>
+                        <li><strong>Precio inicial:</strong> Monto base de apertura de la subasta</li>
+                        <li><strong>Duración:</strong> Fecha y hora exacta de finalización de la subasta</li>
+                        <li><strong>Incremento mínimo:</strong> Valor mínimo de incremento entre pujas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Carga de Material Fotográfico</h3>
+                    <p>Presione el botón <span class="highlight">"Agregar fotos"</span> y seleccione imágenes de
+                        alta calidad que muestren el artículo con claridad. Se requiere un mínimo de 3 fotografías y
+                        se permite un máximo de 10. Las imágenes deben capturar diferentes ángulos y detalles
+                        relevantes del producto.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Revisión y Confirmación</h3>
+                    <p>Verifique minuciosamente toda la información ingresada. Asegúrese de que las fotografías se
+                        hayan cargado correctamente y que todos los datos sean exactos y completos. Una vez
+                        verificado, presione el botón <span class="highlight">"Publicar Subasta"</span> para enviar
+                        su anuncio.</p>
+                </div>
+            </div>
+
+            <div class="important-note">
+                <h4>📌 Información Importante</h4>
+                <p>Una vez enviada, su publicación será sometida a un proceso de revisión y moderación por parte del
+                    equipo de la plataforma. Este proceso tiene una duración aproximada de 2 a 24 horas. Recibirá
+                    una notificación por correo electrónico una vez que su anuncio sea aprobado y publicado para
+                    visualización pública.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección: Cómo Participar -->
+    <div class="section">
+        <div class="section-header">
+            <div class="section-icon">🔨</div>
+            <h2 class="section-title">Proceso de Participación en Subastas</h2>
+        </div>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Requisitos de Registro y Acceso</h3>
+                    <p>Para participar en cualquier subasta, debe <span class="highlight">estar registrado</span>
+                        como usuario de la plataforma y <span class="highlight">haber iniciado sesión</span>
+                        activamente. Sin estos requisitos previos, no podrá realizar ofertas ni participar en los
+                        procesos de subasta.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Depósito de Garantía Obligatorio</h3>
+                    <p>Antes de poder realizar cualquier puja, deberá efectuar un <span class="highlight">depósito
+                            de garantía</span>. Acceda a "Mi Cuenta" > "Depósitos" y siga las instrucciones para
+                        realizar la transferencia del monto mínimo establecido. Este depósito tiene como finalidad
+                        validar la seriedad de su participación como comprador potencial. En caso de no resultar
+                        ganador de la subasta, el depósito será reembolsado en su totalidad.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Búsqueda y Selección de Subasta</h3>
+                    <p>Navegue por las subastas activas utilizando los filtros de búsqueda disponibles o explorando
+                        las diferentes categorías. Seleccione el artículo de su interés haciendo clic sobre él para
+                        acceder a la información completa, fotografías detalladas y términos y condiciones
+                        específicos de esa subasta.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Ingreso de la Oferta</h3>
+                    <p>En la página detallada de la subasta encontrará un campo específico para <span
+                            class="highlight">ingresar el monto de su oferta</span>. El valor debe ser
+                        necesariamente superior a la puja actual vigente, respetando el incremento mínimo
+                        establecido para esa subasta en particular.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>Confirmación de la Puja</h3>
+                    <p>Revise cuidadosamente el monto ingresado antes de confirmar. Una vez verificado, presione el
+                        botón <span class="highlight">"Pujar"</span> o <span class="highlight">"Realizar
+                            Oferta"</span>. Si su oferta cumple con todos los requisitos, se registrará de manera
+                        inmediata en el sistema y recibirá una confirmación instantánea.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>Monitoreo de la Subasta</h3>
+                    <p>Manténgase atento a las notificaciones del sistema. Recibirá alertas automáticas si otro
+                        usuario supera su oferta actual. Podrá realizar nuevas pujas tantas veces como considere
+                        necesario antes de que expire el tiempo límite establecido para la subasta.</p>
+                </div>
+            </div>
+
+            <div class="important-note success-note">
+                <h4>✓ En Caso de Resultar Ganador</h4>
+                <p>Al finalizar la subasta, si su oferta es la más alta, recibirá una notificación con las
+                    instrucciones detalladas para completar el proceso de pago y coordinar la entrega del artículo.
+                    Deberá realizar el pago completo dentro del plazo estipulado (generalmente entre 48 y 72 horas).
+                    El depósito de garantía previamente realizado será aplicado como parte del monto total de la
+                    compra.</p>
+            </div>
+
+            <div class="important-note warning-note">
+                <h4>⚠️ Advertencia Legal</h4>
+                <p>La realización de una puja constituye un <strong>compromiso legal de compra</strong>. Si resulta
+                    ganador de la subasta y no completa el pago dentro del plazo establecido, perderá
+                    automáticamente su depósito de garantía y su cuenta podrá ser suspendida temporal o
+                    permanentemente de la plataforma. Adicionalmente, podrían aplicarse sanciones legales según los
+                    términos y condiciones aceptados al momento del registro.</p>
+            </div>
+        </div>
+    </div>
+</div>
