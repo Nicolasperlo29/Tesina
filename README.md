@@ -1,6 +1,6 @@
 # 🔨 Auction Platform – Microservices Architecture
 
-Plataforma de **subastas online** desarrollada con **arquitectura de microservicios**, que permite gestionar usuarios, autenticación, subastas, pujas, pagos y notificaciones, con un frontend web desacoplado.
+Plataforma de **subastas online** desarrollada con **arquitectura de microservicios**, que permite gestionar usuarios, autenticación, subastas, pujas, pagos y notificaciones, con un frontend web.
 
 ---
 
@@ -21,13 +21,12 @@ Plataforma de **subastas online** desarrollada con **arquitectura de microservic
 
 ## 🧩 Arquitectura del Sistema
 
-El sistema está dividido en los siguientes módulos / microservicios:
+El sistema está dividido en los siguientes microservicios:
 
 * **User Service** → Gestión de usuarios, Autenticación, registro, verificación y recuperación de contraseña
-* **Subastas Service** → Gestión de subastas. Gestión de pujas y pujas automáticas
+* **Subastas Service** → Gestión de subastas, gestión de pujas y pujas automáticas
 * **Payment Service** → Pagos y depósitos de garantía (Mercado Pago)
 * **Notification Service** → Envío de notificaciones y correos
-* **Frontend (Angular)** → Interfaz de usuario
 
 Cada microservicio maneja su propia lógica de negocio y persistencia en **PostgreSQL**.
 
@@ -140,6 +139,4 @@ Desarrollado por **Nicolás Perlo**
 
 ---
 
-## 📄 Licencia
-
-Proyecto de uso educativo / demostrativo.
+Proyecto de uso educativo.
